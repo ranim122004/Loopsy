@@ -1,464 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loopsy – Keep It Looped</title>
-    <link rel="icon" type="image/jpeg" href="headbanner.png">
-
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Loopsy – Handmade Crochet Bags & Accessories | Keep It Looped</title>
+  <meta name="description" content="Loopsy makes bold, handmade crochet bags, clutches, AirPods cases, charms and laptop sleeves from chunky cotton t-shirt yarn. Delivery all over Lebanon.">
+  <meta name="theme-color" content="#F25823">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/site/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/site/apple-touch-icon.png">
+  <meta property="og:site_name" content="Loopsy">
+  <meta property="og:title" content="Loopsy – Handmade Crochet Bags & Accessories | Keep It Looped">
+  <meta property="og:description" content="Loopsy makes bold, handmade crochet bags, clutches, AirPods cases, charms and laptop sleeves from chunky cotton t-shirt yarn. Delivery all over Lebanon.">
+  <meta property="og:image" content="https://loopsy.shop/img/site/hero-1-1280.webp">
+  <link rel="preload" href="assets/fonts/beround-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/site/logo-white.webp" as="image">
+  <link rel="preload" as="image" href="img/site/hero-1-720.webp" imagesrcset="img/site/hero-1-720.webp 720w, img/site/hero-1-1280.webp 1280w" imagesizes="(min-width: 760px) 50vw, 100vw">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
+<body data-page="home">
+  <header class="site-header" id="siteHeader"></header>
 
-<body>
-
-    <header class="navbar">
-        <div class="nav-container">
-
-            <div class="nav-left">
-                <nav class="nav-links">
-
-                    <a href="index.html#home">Home</a>
-
-                    <div class="dropdown">
-                        <button class="dropdown-btn">
-                            Shop
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="dropdown-menu">
-                            <a href="accessories.html">Accessories</a>
-                            <a href="bags.html">Bags</a>
-                            <a href="clutches.html">Clutches</a>
-                            <a href="sleeves.html">Sleeves</a>
-                        </div>
-                    </div>
-
-                    <a href="index.html#about">About Us</a>
-                    <a href="index.html#contact">Contact Us</a>
-
-                </nav>
-
-                <div class="nav-socials">
-                    <a href="https://www.instagram.com/loopsy.lb?igsh=c2x5aGhlcHRjbmJ0&utm_source=qr" target="_blank">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                    <a href="https://www.tiktok.com/@loopsy.lb?_r=1&_t=ZS-97TVhEM3Tuy" target="_blank">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-
-                    <a href="https://wa.me/96179336987" target="_blank">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                </div>
-            </div>
-
-
-            <div class="nav-center">
-
-                <a href="index.html#home" class="logo-link">
-                    <img src="loopsy white1.png" alt="Loopsy Logo" class="logo-img">
-                </a>
-
-                <div class="tagline-carousel">
-
-
-
-                    <p class="logo-tagline" id="taglineText">
-                        Keep It Looped
-                    </p>
-
-
-
-                </div>
-
-            </div>
-
-
-            <div class="nav-right">
-                        <button class="search-btn" id="searchBtn" aria-label="Search">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </button>
-                        <button class="cart-btn">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                            <span class="cart-count">0</span>
-                        </button>
-                    </div>
-
-
-            <button class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
+  <main>
+    <section class="hero" id="home" aria-label="Featured">
+      <div class="hero-track">
+        <div class="hero-slide">
+          <img src="img/site/hero-1-720.webp" srcset="img/site/hero-1-720.webp 720w, img/site/hero-1-1280.webp 1280w" sizes="(min-width: 760px) 50vw, 100vw" alt="Wrapped with love – handmade gifts they'll actually keep. Three Loopsy crochet bags tied with red bows." width="720" height="900" fetchpriority="high" decoding="async">
+          <a class="btn hero-cta cta-bottom" href="bags.html">Shop gifts</a>
         </div>
-    </header>
-    <div class="search-overlay" id="searchOverlay"></div>
-    <div class="search-panel" id="searchPanel">
-        <div class="search-panel-inner">
-            <div class="search-input-row">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
-                <button class="search-close" id="searchClose" aria-label="Close search">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="search-results" id="searchResults"></div>
+        <div class="hero-slide">
+          <img src="img/site/hero-2-720.webp" srcset="img/site/hero-2-720.webp 720w, img/site/hero-2-1280.webp 1280w" sizes="(min-width: 760px) 50vw, 100vw" alt="Bring the loop home – handmade organizers, wrapped for the season. Three Loopsy crochet baskets with tartan bows." width="720" height="960" loading="lazy" decoding="async">
+          <a class="btn hero-cta cta-home" href="home.html">Shop Loopsy Home</a>
         </div>
+      </div>
+      <div class="hero-dots"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Handmade with love</span><span>100% cotton yarn</span><span>Delivery all over Lebanon</span><span>Cash on delivery or Whish</span>
+        <span>Handmade with love</span><span>100% cotton yarn</span><span>Delivery all over Lebanon</span><span>Cash on delivery or Whish</span>
+      </div>
     </div>
 
-    <div class="mobile-menu" id="mobileMenu">
+    <section class="section" id="shop">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Shop</p><h2 class="section-title">Find your favourite</h2></div></div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
 
-        <button class="mobile-close" id="mobileClose">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <nav class="mobile-nav-links">
-
-            <a href="index.html#home" onclick="closeMenu()">
-                Home
-            </a>
-
-            <div class="mobile-dropdown">
-
-                <button class="mobile-dropdown-btn" id="mobileShopBtn">
-                    Shop
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
-
-                <div class="mobile-dropdown-menu">
-
-                    <a href="accessories.html" onclick="closeMenu()">
-                        Accessories
-                    </a>
-
-                    <a href="bags.html" onclick="closeMenu()">
-                        Bags
-                    </a>
-                    <a href="clutches.html" onclick="closeMenu()">
-                        Clutches
-                    </a>
-                    <a href="sleeves.html" onclick="closeMenu()">
-                        Sleeves
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <a href="index.html#about" onclick="closeMenu()">
-                About Us
-            </a>
-
-            <a href="index.html#contact" onclick="closeMenu()">
-                Contact Us
-            </a>
-
-        </nav>
-
-
-<div class="mobile-socials">
-            <a href="https://www.instagram.com/loopsy.lb?igsh=c2x5aGhlcHRjbmJ0&utm_source=qr" target="_blank">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://www.tiktok.com/@loopsy.lb?_r=1&_t=ZS-97TVhEM3Tuy" target="_blank">
-                <i class="fa-brands fa-tiktok"></i>
-            </a>
-            <a href="https://wa.me/96179336987" target="_blank">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Collections</p><h2 class="section-title">New &amp; loved</h2></div>
+          <a class="section-link" href="bags.html">See all bags</a>
         </div>
+        <div class="rail" id="featured"></div>
+      </div>
+    </section>
 
-    </div>
-    <div class="cart-overlay" id="cartOverlay"></div>
-    <aside class="cart-drawer" id="cartDrawer">
-        <div class="cart-drawer-header">
-            <h2>Your Cart</h2>
-            <button class="cart-drawer-close" id="cartClose">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+    <section class="section" id="about" style="padding-top:0">
+      <div class="wrap">
+        <div class="about">
+          <h2>About Loopsy</h2>
+          <p>Some hobbies stay hobbies. Ours became Loopsy.</p>
+          <p>What started as a creative duo, a crochet hook, and a simple idea grew into a brand built on bold style, artistry, and individuality.</p>
+          <p>Handcrafted from chunky t-shirt yarn in carefully selected, signature shades, each piece is made to stand out and built to last. Eco-friendly, bold, and designed to turn heads.</p>
+          <p class="big">We don't make basics. We make statements.<br>Keep It Looped ➰</p>
         </div>
-        <div class="cart-drawer-items" id="cartItems"></div>
-        <div class="cart-drawer-footer">
-            <div class="cart-total">
-                <span>Total</span>
-                <span id="cartTotal">$0</span>
-            </div>
-            <button class="checkout-btn">Checkout</button>
+        <div class="perks">
+          <div class="perk"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><strong>Handmade</strong><span>Every stitch by hand</span></div>
+          <div class="perk"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg><strong>100% cotton</strong><span>Soft, durable, eco-friendly</span></div>
+          <div class="perk"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17V6H3v11h2"/><path d="M14 9h4l3 4v4h-2"/><path d="M9 17h6"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg><strong>All over Lebanon</strong><span>$2 in Saida, $5 elsewhere</span></div>
+          <div class="perk"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><strong>Easy payment</strong><span>Cash on delivery or Whish</span></div>
         </div>
-    </aside>
+      </div>
+    </section>
 
-
-    <main>
-
-        <section id="home" class="home-section">
-            <div class="home-slides-wrapper">
-                <div class="home-slide"></div>
-                <div class="home-slide"></div>
-            </div>
-            <a href="#shop" class="home-shop-btn">Shop Now</a>
-        </section>
-
-        <section id="shop" class="shop-section">
-
-            <div class="shop-container">
-
-                <h2>YOUR FAVORITES</h2>
-
-                <div class="product-grid">
-
-                    <a href="accessories.html" class="product-link">
-                        <article class="product-card">
-                            <div class="product-image">
-                                <img src="accesories.png" class="product-img">
-                            </div>
-
-                            <h3 class="product-name">
-                                Accessories
-                            </h3>
-                        </article>
-                    </a>
-
-
-                    <a href="bags.html" class="product-link">
-                        <article class="product-card">
-
-                            <div class="product-image">
-                                <img src="bags/DUSK/yellow 2.jpeg" class="product-img">
-                            </div>
-
-                            <h3 class="product-name">
-                                Bags
-                            </h3>
-
-                        </article>
-                    </a>
-
-                    <a href="clutches.html" class="product-link">
-                        <article class="product-card">
-
-                            <div class="product-image">
-                                <img src="Clutch/Plush/Peach Sorbet.jpeg" class="product-img">
-                            </div>
-
-                            <h3 class="product-name">
-                                Clutches
-                            </h3>
-
-                        </article>
-                    </a>
-
-
-                    <a href="sleeves.html" class="product-link">
-                        <article class="product-card">
-
-                            <div class="product-image">
-                                <img src="sleeve.png" class="product-img">
-                            </div>
-
-                            <h3 class="product-name">
-                                Laptop\iPad Sleeves
-                            </h3>
-
-                        </article>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section id="about" class="about-section">
-
-            <div class="about-container">
-
-                <h2>About Loopsy</h2>
-
-                <p>
-                    Some hobbies stay hobbies. Ours became Loopsy.
-                </p>
-                <p>
-                    What started as a creative duo, a crochet hook, and a simple idea grew into a brand built on bold
-                    style, artistry, and individuality.
-                </p>
-                <p>Handcrafted from chunky t-shirt yarn in carefully selected, signature shades, each piece is made to
-                    stand out and built to last. Eco-friendly, bold, and designed to turn heads.</p>
-                <p>We don’t make basics. We make statements.</p>
-                <p>Keep It Looped. ➰</p>
-            </div>
-
-        </section>
-
-
-
-        <section id="contact" class="contact-section">
-            <div class="contact-container">
-                <h2>Contact Us</h2>
-
-                <form class="contact-form" id="contactForm">
-                    <input type="text" name="name" placeholder="Name" required />
-                    <input type="email" name="email" placeholder="Email" required />
-                    <textarea name="comment" placeholder="Comment" required></textarea>
-                    <button type="submit">Send</button>
-                </form>
-
-                <p id="contactSuccess"
-                    style="display:none; color:var(--orange); font-size:0.9rem; letter-spacing:0.05em; margin-top:16px;">
-                    ✓ Message sent! We'll get back to you soon.
-                </p>
-            </div>
-        </section>
-
-    </main>
-
-
-
-    <footer class="site-footer">
-        <div class="footer-container">
-
-            <div class="footer-brand">
-                <img src="loopsy white1.png" alt="Loopsy Logo" class="footer-logo" />
-                <p>Handmade crochet pieces designed with color, care, and creativity. Keep it looped.</p>
-                <div class="footer-socials">
-                    <a href="https://www.instagram.com/loopsy.lb?igsh=c2x5aGhlcHRjbmJ0&utm_source=qr" target="_blank"
-                        aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="https://www.tiktok.com/@loopsy.lb?_r=1&_t=ZS-97TVhEM3Tuy" target="_blank"
-                        aria-label="TikTok">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-                    <a href="https://wa.me/96179336987" target="_blank" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                    <a href="https://mail.google.com/mail/?view=cm&to=loopsy.lb@gmail.com&su=Order%20Inquiry&body=Hi%20Loopsy%2C%20I%20want%20to%20ask%20about..."
-                        target="_blank" aria-label="Email">
-                        <i class="fa-solid fa-envelope"></i>
-                    </a>
-                    </a>
-                </div>
-            </div>
-
-
-
-            <div class="footer-links">
-                <h3>Menu</h3>
-                <a href="index.html#home">Home</a>
-                <a href="index.html#shop">Shop</a>
-                <a href="index.html#about">About Us</a>
-                <a href="index.html#contact">Contact Us</a>
-            </div>
-
-            <div class="footer-links">
-                <h3>Shop</h3>
-                <a href="accessories.html">Accessories</a>
-                <a href="bags.html">Bags</a>
-                <a href="clutches.html">Clutches</a>
-                <a href="sleeves.html">Sleeves</a>
-            </div>
-
-            <div class="footer-newsletter">
-                <h3>Stay Looped</h3>
-                <p>Join us for crochet drops, new colors, and handmade updates.</p>
-                <form class="footer-form" id="newsletterForm">
-                    <input type="email" name="email" placeholder="Email address" required />
-                    <button type="submit">Join</button>
-                </form>
-                <p class="newsletter-success" id="newsletterSuccess"
-                    style="display:none; color:#fff; font-size:0.8rem; margin-top:8px; letter-spacing:0.05em;">
-                    ✓ You're in! Welcome to the loop.
-                </p>
-            </div>
-
+    <section class="section" id="contact" style="padding-top:0">
+      <div class="wrap contact">
+        <div class="contact-quick">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title">Say hi</h2>
+          <p>Custom colour, a gift, or a question about sizes? The quickest way to reach us is WhatsApp.</p>
+          <a class="btn btn-wa" href="https://wa.me/96179336987" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/loopsy.lb" target="_blank" rel="noopener">@loopsy.lb on Instagram</a>
         </div>
-        <div class="footer-bottom">
-            <p>© 2026 Loopsy. All rights reserved.</p>
+        <div>
+          <form class="contact-form" data-formspree="https://formspree.io/f/xlgygjvl" data-done="Message sent! We'll get back to you soon.">
+            <label class="sr-only" for="cName">Name</label>
+            <input class="field" id="cName" name="name" placeholder="Name" required autocomplete="name">
+            <label class="sr-only" for="cEmail">Email</label>
+            <input class="field" id="cEmail" type="email" name="email" placeholder="Email" required autocomplete="email">
+            <label class="sr-only" for="cMsg">Message</label>
+            <textarea class="field" id="cMsg" name="comment" placeholder="Your message" required></textarea>
+            <button class="btn btn-dark" type="submit">Send message</button>
+          </form>
+          <p class="form-msg"></p>
         </div>
-    </footer>
-    <script>
-        document.getElementById('newsletterForm').addEventListener('submit', async function (e) {
-            e.preventDefault();
+      </div>
+    </section>
+  </main>
 
-            const form = e.target;
-            const btn = form.querySelector('button');
-            const success = document.getElementById('newsletterSuccess');
-            const data = new FormData(form);
-
-            btn.textContent = '...';
-            btn.disabled = true;
-
-            try {
-                const res = await fetch('https://formspree.io/f/xlgygjvl', {
-                    method: 'POST',
-                    body: data,
-                    headers: { 'Accept': 'application/json' },
-                });
-
-                if (res.ok) {
-                    form.style.display = 'none';
-                    success.style.display = 'block';
-                } else {
-                    btn.textContent = 'Try again';
-                    btn.disabled = false;
-                }
-            } catch {
-                btn.textContent = 'Try again';
-                btn.disabled = false;
-            }
-        });
-    </script>
-    <script>
-        document.getElementById('contactForm').addEventListener('submit', async function (e) {
-            e.preventDefault();
-
-            const form = e.target;
-            const btn = form.querySelector('button');
-            const success = document.getElementById('contactSuccess');
-            const data = new FormData(form);
-
-            btn.textContent = '...';
-            btn.disabled = true;
-
-            try {
-                const res = await fetch('https://formspree.io/f/xlgygjvl', {
-                    method: 'POST',
-                    body: data,
-                    headers: { 'Accept': 'application/json' },
-                });
-
-                if (res.ok) {
-                    form.style.display = 'none';
-                    success.style.display = 'block';
-                } else {
-                    btn.textContent = 'Send';
-                    btn.disabled = false;
-                    alert('Something went wrong, please try again.');
-                }
-            } catch {
-                btn.textContent = 'Send';
-                btn.disabled = false;
-                alert('Something went wrong, please try again.');
-            }
-        });
-    </script>
-    <script>
-        const slides = document.querySelectorAll('.home-slide');
-        let current = 0;
-        setInterval(() => {
-            slides[current].classList.remove('active');
-            current = (current + 1) % slides.length;
-            slides[current].classList.add('active');
-        }, 3500);
-    </script>
-
-    <script src="script.js"></script>
-
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script src="assets/js/products.js?v=8" defer></script>
+  <script src="assets/js/site.js?v=8" defer></script>
 </body>
-
 </html>
