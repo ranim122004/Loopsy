@@ -300,6 +300,11 @@
       heart: `<path d="M40 56C18 42 8 32 8 21 8 12 15 6 23 6c7 0 12 4 17 10 5-6 10-10 17-10 8 0 15 6 15 15 0 11-10 21-32 35z" fill="${main}"/>
         <path d="M40 56C18 42 8 32 8 21 8 12 15 6 23 6c7 0 12 4 17 10 5-6 10-10 17-10 8 0 15 6 15 15 0 11-10 21-32 35z" fill="none" stroke="${rim}" stroke-width="5"/>
         <path d="M40 44C27 35 20 29 20 22c0-4 3-7 7-7s8 3 13 8c5-5 9-8 13-8s7 3 7 7c0 7-7 13-20 22z" ${shade}/>`,
+      tria: `<path d="M27 26C27 8 53 8 53 26" fill="none" stroke="${main}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M14 28h52l-6 26H20z" fill="${main}"/>
+        <path d="M14 28l26 13 26-13" fill="none" stroke="${rim}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M20 54l20-13 20 13" fill="none" stroke="${rim}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M14 28h52l-6 26H20z" ${shade}/>`,
       desk: `<ellipse cx="24" cy="50" rx="20" ry="6" fill="${main}"/><ellipse cx="24" cy="50" rx="20" ry="6" fill="none" stroke="${rim}" stroke-width="3"/>
         <ellipse cx="56" cy="16" rx="16" ry="5" fill="${rim}"/><ellipse cx="56" cy="16" rx="12" ry="3.4" ${shade}/>
         <path d="M40 16v30c0 3 7 6 16 6s16-3 16-6V16c0 3-7 6-16 6s-16-3-16-6z" fill="${main}"/>${lines(42, 70, [30, 38])}`,
@@ -316,12 +321,12 @@
     if (replace) history.replaceState({ id: p.id }, '', productUrl(p.id));
 
     root.innerHTML = `
-      <div class="pd-gallery"><div class="pd-track" id="pdTrack"></div></div>
+      <div class="pd-gallery"></div>
       <div class="pd-info">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="index.html">Home</a><span aria-hidden="true">/</span>
           <a href="${cat.page}">${esc(cat.shortName || cat.name)}</a>
-          ${group ? `<span aria-hidden="true">/</span><a href="${cat.page}?filter=${group.id}">${esc(group.name)}</a>` : ''}
+          ${cat.groups.length > 1 && group ? `<span aria-hidden="true">/</span><a href="${cat.page}?filter=${group.id}">${esc(group.name)}</a>` : ''}
         </nav>
         <h1 class="pd-title">${esc(p.name)}</h1>
         <p class="pd-price" id="pdPrice"></p>
@@ -352,8 +357,18 @@
   }
 
   function drawGallery(p) {
-    const src = currentImage(p);
-    $('#pdTrack').innerHTML = `<figure>${img(src, p.name, { sizes: '(min-width: 900px) 55vw, 100vw', eager: true })}</figure>`;
+    const shapeImg = p.options.map((o) => picks[o.id]?.image).find(Boolean);
+    const photos = shapeImg ? [shapeImg] : (p.images?.length ? p.images : [p.image]);
+    $('.pd-gallery', root).innerHTML = `
+      <div class="pd-track" id="pdTrack" tabindex="0" aria-label="Product photos">
+        ${photos.map((src, i) => `<figure>${img(src, `${p.name} – photo ${i + 1}`, { sizes: '(min-width: 900px) 55vw, 100vw', eager: i === 0 })}</figure>`).join('')}
+      </div>
+      ${photos.length > 1 ? `
+        <div class="pd-dots" aria-hidden="true">${photos.map((_, i) => `<i${i ? '' : ' class="active"'}></i>`).join('')}</div>
+        <button class="pd-arrow prev" type="button" aria-label="Previous photo" hidden>${icon('left')}</button>
+        <button class="pd-arrow next" type="button" aria-label="Next photo">${icon('right')}</button>
+        <div class="pd-thumbs">${photos.map((src, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${imgSrc(src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+    wireGallery(photos.length);
   }
 
   function drawOptions(p) {
@@ -380,8 +395,8 @@
       return `<div class="pd-block" data-opt-block="${o.id}">${head}
         ${o.note ? `<p class="opt-note">${esc(o.note)}</p>` : ''}
         <div class="opt-btns" role="group" aria-label="${esc(o.label)}">${o.choices.map((c, i) => `
-          <button type="button" class="opt-btn" data-opt="${o.id}" data-i="${i}" aria-pressed="${picks[o.id] === c}">
-            ${esc(c.label)}${c.hint || c.price !== undefined || c.add ? `<small>${[c.hint, c.price !== undefined ? money(c.price) : '', c.add ? '+' + money(c.add) : ''].filter(Boolean).join(' · ')}</small>` : ''}
+          <button type="button" class="opt-btn${c.swatches ? ' has-dot' : ''}" data-opt="${o.id}" data-i="${i}" aria-pressed="${picks[o.id] === c}">
+            ${c.swatches ? `<span class="opt-dot" style="background:linear-gradient(135deg, ${c.swatches[0]} 50%, ${c.swatches[1] || c.swatches[0]} 50%)"></span>` : ''}${esc(c.label)}${c.hint || c.price !== undefined || c.add ? `<small>${[c.hint, c.price !== undefined ? money(c.price) : '', c.add ? '+' + money(c.add) : ''].filter(Boolean).join(' · ')}</small>` : ''}
           </button>`).join('')}</div>${err}</div>`;
     }).join('');
     $('#pdPrice').textContent = configPriceText(p);

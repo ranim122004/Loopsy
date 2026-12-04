@@ -33,6 +33,7 @@ const CATEGORIES = [
         id: 'all',
         name: 'All bags',
         collections: [
+          'Zia', 'Tria', 'Tria Duo', 'Ghazali',
           'Pochette Collection', 'Hobo Collection', 'Tide Collection', 'Cherry Blush Collection',
           'Cleo Collection', 'Kai Soleil Collection', 'Moon Collection', 'Spiro Collection',
           'Cocoé Collection', 'Kai Collection', 'Mini Collection', 'Duska Solid', 'Duska Fringe',
@@ -142,6 +143,11 @@ const COLLECTIONS = {
   'Mono Sleeves': { title: 'Mono Sleeve' },
   'Duo Sleeves': { title: 'Duo Sleeve' },
   'Pop Sleeves': { title: 'Pop Sleeve' },
+  // Triangle bags (Dec 2026)
+  'Zia': { title: 'Zia', badge: 'New' },
+  'Tria': { title: 'Tria', badge: 'New' },
+  'Tria Duo': { title: 'Tria Duo', badge: 'New' },
+  'Ghazali': { title: 'Ghazali', badge: '3-in-1' },
   // Loopsy Home
   'Heart Organizer': { title: 'Heart Organizer' },
   'Mini Desk Set': { title: 'Mini Desk Set' },
@@ -5807,6 +5813,94 @@ const PRODUCTS = {
       "Handmade 15 cm character basket in chunky 100% cotton yarn",
       "Pick your favourite: Granny Santa, Grandpa Santa or Deer Santa",
       "Comes as shown; for another size or a custom touch, message us on WhatsApp",
+    ],
+  },
+
+
+  // =================================================================
+  //  TRIANGLE BAGS — Zia, Tria, Tria Duo, Ghazali
+  // =================================================================
+
+  // ── Zia ──  (fixed stripe combos; choice "swatches" draws a two-colour dot)
+  "bag-zia": {
+    id: "bag-zia",
+    name: "Zia",
+    price: 35,
+    category: "bags",
+    categoryLabel: "Zia",
+    image: "img/p/bag-zia-model",
+    images: ["img/p/bag-zia-model", "img/p/bag-zia-combos"],
+    preview: "tria",
+    cardNote: "5 stripe combos",
+    options: [
+      { id: "combo", label: "Stripe combo", choices: [
+        { label: "Cocoa & Sky", swatches: ["#4A2A1C", "#8DBDE8"] },
+        { label: "Olive & Butter", swatches: ["#4B4520", "#EED28A"] },
+        { label: "Berry & Pink", swatches: ["#A3123A", "#F29AB8"] },
+        { label: "Sky & Butter", swatches: ["#8DBDE8", "#F3DC8E"] },
+        { label: "Cherry & Fuchsia", swatches: ["#D7192F", "#F0237E"] },
+      ] },
+    ],
+    description: [
+      "Handmade triangle bag in chunky 100% cotton yarn, with bold diagonal stripes and a magnetic closure",
+      "35 × 35 cm, roomy enough for your everyday essentials; choose your favourite stripe combo",
+    ],
+  },
+
+  // ── Tria ──  (any one colour)
+  "bag-tria": {
+    id: "bag-tria",
+    name: "Tria",
+    price: 32,
+    category: "bags",
+    categoryLabel: "Tria",
+    image: "img/p/bag-tria-model",
+    images: ["img/p/bag-tria-model", "img/p/bag-tria-flat"],
+    preview: "tria",
+    cardNote: "Any colour you like",
+    options: [
+      { id: "colour", label: "Colour", type: "colour" },
+    ],
+    description: [
+      "Our original Tria triangle bag, handmade from chunky 100% cotton yarn in a granny-square pattern, with an inner cotton dust bag that closes with a drawstring",
+      "25 × 25 cm, a compact everyday size; made in any colour you like (shown in Navy)",
+    ],
+  },
+
+  // ── Tria Duo ──  (any two colours)
+  "bag-tria-duo": {
+    id: "bag-tria-duo",
+    name: "Tria Duo",
+    price: 35,
+    category: "bags",
+    categoryLabel: "Tria Duo",
+    image: "img/p/bag-triaduo-model",
+    images: ["img/p/bag-triaduo-model", "img/p/bag-triaduo-flat"],
+    preview: "tria",
+    cardNote: "Any 2 colours",
+    options: [
+      { id: "colour", label: "Main colour", type: "colour" },
+      { id: "rim", label: "Second colour", type: "colour" },
+    ],
+    description: [
+      "Our Tria triangle bag in two colours, handmade from chunky 100% cotton yarn in a granny-square pattern, with an inner cotton bag you can cinch closed with its adjustable drawstring",
+      "35 × 35 cm; pick any two colours to make it yours (shown in Black & Ivory)",
+    ],
+  },
+
+  // ── Ghazali ──  (one design)
+  "bag-ghazali": {
+    id: "bag-ghazali",
+    name: "Ghazali",
+    price: 32,
+    category: "bags",
+    categoryLabel: "Ghazali",
+    image: "img/p/bag-ghazali-model",
+    images: ["img/p/bag-ghazali-model", "img/p/bag-ghazali-flat"],
+    cardNote: "3 ways to wear",
+    description: [
+      "Handmade triangle bag in chunky 100% cotton yarn: rich brown with an animal-print side and matching ties",
+      "3-in-1: adjust the straps to wear it on the shoulder, crossbody or by hand; 25 × 25 cm",
     ],
   },
 
